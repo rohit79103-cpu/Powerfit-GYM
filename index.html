@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerFit Elite Gym</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<header>
+    <h2 class="logo">PowerFit Elite</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#stats">Stats</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- VIDEO HERO -->
+<section class="hero">
+    <video autoplay muted loop>
+        <source src="https://cdn.coverr.co/videos/coverr-man-working-out-in-the-gym-1573/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Unleash Your Power</h1>
+        <p>Train Hard. Stay Strong. Live Fit.</p>
+        <a href="#contact" class="btn">Join Now</a>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <h2>About Our Gym</h2>
+    <p>Premium fitness equipment, expert trainers, and a motivating environment designed for real results.</p>
+</section>
+
+<!-- STATS COUNTER -->
+<section id="stats" class="stats">
+    <div class="stat">
+        <h2 class="counter" data-target="500">0</h2>
+        <p>Happy Members</p>
+    </div>
+    <div class="stat">
+        <h2 class="counter" data-target="25">0</h2>
+        <p>Certified Trainers</p>
+    </div>
+    <div class="stat">
+        <h2 class="counter" data-target="1200">0</h2>
+        <p>Success Stories</p>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+    <h2>What Our Members Say</h2>
+    <div class="testimonial-container">
+        <div class="testimonial active">
+            <p>"Best gym in town! Amazing trainers."</p>
+            <h4>- Rahul</h4>
+        </div>
+        <div class="testimonial">
+            <p>"I transformed my body in 6 months!"</p>
+            <h4>- Priya</h4>
+        </div>
+        <div class="testimonial">
+            <p>"Highly professional and clean environment."</p>
+            <h4>- Aman</h4>
+        </div>
+    </div>
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="map">
+    <h2>Find Us</h2>
+    <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18..."
+    width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 PowerFit Elite Gym</p>
+</footer>
+
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+/* COUNTER ANIMATION */
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+    const update = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / 200;
+
+        if(count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(update, 10);
+        } else {
+            counter.innerText = target;
+        }
+    };
+    update();
+});
+
+/* TESTIMONIAL SLIDER */
+let index = 0;
+const testimonials = document.querySelectorAll(".testimonial");
+
+setInterval(() => {
+    testimonials[index].classList.remove("active");
+    index = (index + 1) % testimonials.length;
+    testimonials[index].classList.add("active");
+}, 3000);
+</script>
+
+</body>
+</html>
